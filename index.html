@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aniket Jadhav Portfolio</title>
+<meta name="claude:search" content="Portfolio website for a ServiceNow technical consultant, styled like the ServiceNow platform: dark header bar, profile record form, related-list tables for projects, experience and certifications. A switch changes the view between Full, ITSM and ITAM profiles. Light and dark themes. Also known as a developer resume site or CV page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout concept: the page imitates working inside a ServiceNow instance. A dark banner with module-style navigation, the profile as a record form, and everything else as list views with column headers and State pills. */
+:root {
+  --bg: #e9edef;
+  --surface: #ffffff;
+  --surface-2: #f5f7f8;
+  --fg: #1c2a30;
+  --muted: #586a72;
+  --line: #d2dadd;
+  --hdr: #293e40;
+  --hdr-fg: #eef5f3;
+  --hdr-muted: #a9bdbb;
+  --brand: #62d84e;
+  --brand-ink: #0f2f17;
+  --link: #0f6e8c;
+  --itsm: #0f6e8c;
+  --itsm-soft: #dff1f6;
+  --itam: #8a5a00;
+  --itam-soft: #fbefd4;
+  --ok: #1b7a34;
+  --ok-soft: #dff3e2;
+  --closed: #5b6870;
+  --closed-soft: #e8ecee;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1819; --surface: #162326; --surface-2: #111e20; --fg: #e3eded; --muted: #93a8a8; --line: #28393c;
+    --hdr: #0a1213; --link: #6cc6e0; --itsm: #6cc6e0; --itsm-soft: #123a46; --itam: #f2bb5c; --itam-soft: #3a2c0e;
+    --ok: #7fe08e; --ok-soft: #16341d; --closed: #a3b3b6; --closed-soft: #213134; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1819; --surface: #162326; --surface-2: #111e20; --fg: #e3eded; --muted: #93a8a8; --line: #28393c;
+  --hdr: #0a1213; --link: #6cc6e0; --itsm: #6cc6e0; --itsm-soft: #123a46; --itam: #f2bb5c; --itam-soft: #3a2c0e;
+  --ok: #7fe08e; --ok-soft: #16341d; --closed: #a3b3b6; --closed-soft: #213134; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; }
+h2 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--link); }
+.mono { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.gut { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* banner */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--hdr); z-index: 30; }
+.gbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--hdr); color: var(--hdr-fg); border-bottom: 3px solid var(--brand); }
+.gbar .gut { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 22px; min-height: 52px; }
+.brand { font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+.brand span { color: var(--hdr-muted); font-weight: 400; }
+.nav { display: flex; gap: 2px; overflow-x: auto; min-width: 0; flex: 1 1 auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { color: var(--hdr-muted); text-decoration: none; font-size: 0.95rem; padding: 14px 12px; white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -3px; }
+.nav a:hover { color: var(--hdr-fg); border-bottom-color: var(--hdr-muted); }
+.ctrl { display: flex; align-items: center; gap: 12px; margin-left: auto; padding-bottom: 6px; }
+.ctrl label { color: var(--hdr-muted); }
+.seg { display: inline-flex; border: 1px solid #4a6466; border-radius: 4px; overflow: hidden; }
+.seg button { font: inherit; font-size: 0.9rem; font-weight: 600; border: 0; border-right: 1px solid #4a6466; background: none; color: var(--hdr-fg); padding: 5px 14px; cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button:hover { background: rgba(255,255,255,0.1); }
+.seg button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
+.theme-btn { font: inherit; font-family: var(--font-mono); font-size: 0.72rem; background: none; color: var(--hdr-muted); border: 1px solid #4a6466; border-radius: 4px; padding: 5px 10px; cursor: pointer; }
+.theme-btn:hover { color: var(--hdr-fg); }
+@media (max-width: 980px) { .ctrl { margin-left: 0; width: 100%; padding-bottom: 8px; } .nav { order: 3; width: 100%; flex: 1 1 100%; } }
+
+main { padding-block: 22px 64px; display: flex; flex-direction: column; gap: 26px; }
+.crumb { color: var(--muted); font-size: 0.88rem; }
+section { scroll-margin-top: 110px; }
+
+/* panels */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
+.panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 12px 18px; background: var(--surface-2); border-bottom: 1px solid var(--line); border-radius: 4px 4px 0 0; }
+.count { color: var(--muted); font-size: 0.9rem; }
+.panel-body { padding: 20px 18px; }
+
+/* profile form */
+.titleblock { display: flex; flex-direction: column; gap: 4px; margin-bottom: 22px; }
+.titleblock p { color: var(--muted); font-size: 1.1rem; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 28px; margin: 0 0 20px; }
+.field { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.field dt, .flabel { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+.field dd { margin: 0; padding: 7px 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 3px; min-height: 36px; }
+.summary-box { padding: 12px 14px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 3px; margin-top: 3px; }
+
+/* competencies */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; padding: 18px; }
+.cols .panel { min-width: 0; transition: opacity .2s; }
+.cols .panel.dim { opacity: 0.35; }
+.cols .panel-head { padding: 14px 18px; border-top: 4px solid var(--hdr); }
+.cols .panel-head h3 { font-size: 1.2rem; font-weight: 700; }
+.cols .panel[data-tag="itsm"] .panel-head { background: var(--itsm-soft); color: var(--itsm); border-top-color: var(--itsm); }
+.cols .panel[data-tag="itam"] .panel-head { background: var(--itam-soft); color: var(--itam); border-top-color: var(--itam); }
+.cols ul { list-style: none; margin: 0; padding: 4px 18px 8px; }
+.cols li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.cols li:last-child { border-bottom: 0; }
+.pill { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.05em; padding: 2px 8px; border-radius: 3px; background: var(--itsm-soft); color: var(--itsm); white-space: nowrap; }
+.pill.itam { background: var(--itam-soft); color: var(--itam); }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.closed { background: var(--closed-soft); color: var(--closed); }
+.pill.neutral { background: var(--closed-soft); color: var(--muted); }
+
+/* list views */
+.lrow { display: grid; grid-template-columns: minmax(0, 2.2fr) 70px minmax(0, 3fr) 22px; gap: 4px 16px; align-items: center; }
+.lhead { padding: 9px 18px; background: var(--surface-2); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 0.82rem; font-weight: 700; }
+.proj { border-bottom: 1px solid var(--line); }
+.proj:last-child { border-bottom: 0; }
+.proj summary { list-style: none; cursor: pointer; padding: 12px 18px; }
+.proj summary::-webkit-details-marker { display: none; }
+.proj summary:hover { background: var(--surface-2); }
+.proj .ttl { font-weight: 600; color: var(--link); min-width: 0; }
+.chev { text-align: right; color: var(--muted); font-family: var(--font-mono); transition: transform .15s; }
+.proj[open] .chev { transform: rotate(90deg); }
+.detail { padding: 4px 18px 20px; background: var(--surface-2); border-top: 1px solid var(--line); }
+.detail p { padding-top: 12px; color: var(--muted); font-size: 0.92rem; }
+.detail ul { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; font-size: 0.95rem; }
+.cell-muted { color: var(--muted); font-size: 0.92rem; }
+.skills { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+.skill { font-size: 0.8rem; padding: 1px 8px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface-2); color: var(--fg); white-space: nowrap; }
+@media (max-width: 720px) {
+  .lhead { display: none; }
+  .lrow { grid-template-columns: 1fr 22px; }
+  .lrow > span:not(.ttl):not(.chev) { grid-column: 1; }
+  .lrow > span[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+  .chev { grid-column: 2; grid-row: 1; }
+}
+
+.simple { list-style: none; margin: 0; padding: 0; }
+.srow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) auto; gap: 4px 16px; align-items: center; padding: 11px 18px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.srow:last-child { border-bottom: 0; }
+.shead { background: var(--surface-2); color: var(--muted); font-size: 0.82rem; font-weight: 700; padding-block: 9px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.two > .panel { min-width: 0; }
+@media (max-width: 520px) { .srow { grid-template-columns: 1fr auto; } .srow > :nth-child(2) { grid-column: 1; color: var(--muted); font-size: 0.88rem; } .shead > :nth-child(2) { display: none; } }
+
+.kv { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; margin: 0; }
+.kv dt, .kv dd { margin: 0; padding: 11px 18px; border-bottom: 1px solid var(--line); min-width: 0; font-size: 0.95rem; }
+.kv dt { color: var(--muted); font-weight: 600; background: var(--surface-2); }
+.kv dt:nth-last-child(2), .kv dd:last-child { border-bottom: 0; }
+@media (max-width: 560px) { .kv { grid-template-columns: 1fr; } .kv dt { border-bottom: 0; padding-bottom: 2px; } }
+footer { color: var(--muted); font-size: 0.85rem; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+
+<header class="gbar">
+  <div class="gut">
+    <div class="brand">Aniket Jadhav</div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#profile">Profile</a>
+      <a href="#competencies">Competencies</a>
+      <a href="#projects">Projects</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#experience">Experience</a>
+    </nav>
+    <div class="ctrl">
+      <label class="mono" id="viewLabel">View</label>
+      <div class="seg" role="group" aria-labelledby="viewLabel">
+        <button type="button" data-lens="full" aria-pressed="true">Full</button>
+        <button type="button" data-lens="itsm" aria-pressed="false">ITSM</button>
+        <button type="button" data-lens="itam" aria-pressed="false">ITAM</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="gut">
+  <section id="profile" class="panel" aria-labelledby="name">
+    <div class="panel-body">
+      <div class="titleblock">
+        <h1 id="name">Aniket Jadhav</h1>
+        <p>Technical Consultant &middot; ServiceNow Developer and Administrator</p>
+      </div>
+      <dl class="fields">
+        <div class="field"><dt>Total IT experience</dt><dd>7 years</dd></div>
+        <div class="field"><dt>ServiceNow experience</dt><dd>5 years</dd></div>
+        <div class="field"><dt>Current company</dt><dd>Kinsfolk Technology Pvt Ltd</dd></div>
+        <div class="field"><dt>Education</dt><dd>Bachelor of Computer Science, Savitribai Phule Pune University, 2016</dd></div>
+        <div class="field"><dt>Focus</dt><dd id="focus"></dd></div>
+        <div class="field"><dt>Modules</dt><dd id="modules"></dd></div>
+      </dl>
+      <div class="flabel">Summary</div>
+      <p class="summary-box" id="summary" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="competencies" class="panel" aria-labelledby="h-comp">
+    <div class="panel-head"><h2 id="h-comp">Competencies</h2></div>
+    <div class="cols">
+      <div class="panel" data-tag="itsm">
+        <div class="panel-head"><h3>Service management</h3></div>
+        <ul>
+          <li>Incident, Problem and Change Management</li>
+          <li>Service Catalog and Request Fulfillment</li>
+          <li>Catalog Workflows and Approval Flows</li>
+          <li>SLA Management and ITIL processes</li>
+          <li>Assignment Rules and Email Notifications</li>
+          <li>Custom application development</li>
+        </ul>
+      </div>
+      <div class="panel" data-tag="itam">
+        <div class="panel-head"><h3>Asset management</h3></div>
+        <ul>
+          <li>Hardware Asset Management (HAM)</li>
+          <li>Software Asset Management (SAM)</li>
+          <li>Asset lifecycle management</li>
+          <li>Stockroom and inventory management</li>
+          <li>Software license compliance and reconciliation</li>
+          <li>Software normalization and entitlement management</li>
+        </ul>
+      </div>
+      <div class="panel" data-tag="both">
+        <div class="panel-head"><h3>Platform</h3></div>
+        <ul>
+          <li>Flow Designer and workflow automation</li>
+          <li>Business Rules, Client Scripts, Script Includes, UI Actions</li>
+          <li>Import Sets, Transform Maps and data migration</li>
+          <li>REST APIs and Scripted REST APIs</li>
+          <li>Users, Groups, Roles and ACLs</li>
+          <li>Reports, dashboards and Update Sets</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="panel" aria-labelledby="h-proj">
+    <div class="panel-head"><h2 id="h-proj">Projects</h2><span class="count" id="projCount"></span></div>
+    <div class="lrow lhead" aria-hidden="true"><span>Project</span><span>Module</span><span>Key skills used</span><span></span></div>
+    <details class="proj" data-lens="itsm" open>
+      <summary class="lrow"><span class="ttl">ITSM Administration and Development</span><span data-label="Module"><span class="pill">ITSM</span></span><span class="skills" data-label="Key skills"><span class="skill">Incident, Problem, Change</span><span class="skill">Business Rules</span><span class="skill">Client Scripts</span><span class="skill">SLA</span><span class="skill">Update Sets</span></span><span class="chev" aria-hidden="true">&rsaquo;</span></summary>
+      <div class="detail"><p>Administration, configuration, customization and production support across the ITSM modules.</p><ul><li>Administered Users, Groups, Roles, Forms, Views, Modules and Application Menus.</li><li>Configured and customized Incident, Problem and Change Management.</li><li>Built Business Rules, Client Scripts, UI Policies and Data Policies for business requirements.</li><li>Configured Assignment Rules, Notifications, Approvals and SLA-related functionality.</li><li>Created and maintained Service Catalog items and request fulfillment workflows.</li><li>Moved configuration between instances with Update Sets and handled production support.</li><li>Supported Now Assist adoption by configuring plugins, roles and form and view changes that expose AI summaries to agents.</li></ul></div>
+    </details>
+    <details class="proj" data-lens="itsm">
+      <summary class="lrow"><span class="ttl">Service Catalog and Workflow Automation</span><span data-label="Module"><span class="pill">ITSM</span></span><span class="skills" data-label="Key skills"><span class="skill">Service Catalog</span><span class="skill">Record Producers</span><span class="skill">Flow Designer</span><span class="skill">Catalog UI Policies</span><span class="skill">ACLs</span></span><span class="chev" aria-hidden="true">&rsaquo;</span></summary>
+      <div class="detail"><p>Designed and automated catalog items, request fulfillment and approval processes.</p><ul><li>Designed Service Catalog items, Record Producers, Variables, Variable Sets and Catalog UI Policies.</li><li>Built catalog workflows and Flow Designer flows for fulfillment and approvals.</li><li>Configured approval rules, assignment logic, notifications and fulfillment activities.</li><li>Automated notifications for request creation, approval, rejection and completion.</li><li>Configured ACLs and role-based access for catalog and application data.</li></ul></div>
+    </details>
+    <details class="proj" data-lens="itsm">
+      <summary class="lrow"><span class="ttl">Data Migration and Integration</span><span data-label="Module"><span class="pill">ITSM</span></span><span class="skills" data-label="Key skills"><span class="skill">Import Sets</span><span class="skill">Transform Maps</span><span class="skill">Transform Scripts</span><span class="skill">REST Messages</span><span class="skill">Scheduled Imports</span></span><span class="chev" aria-hidden="true">&rsaquo;</span></summary>
+      <div class="detail"><p>Data migration and REST-based integration between ServiceNow and external applications.</p><ul><li>Migrated data using Data Sources, Import Sets, Transform Maps, Transform Scripts and Scheduled Imports.</li><li>Designed transformation logic to validate, transform and load data into ServiceNow tables.</li><li>Configured REST Messages and integration components for external applications.</li><li>Ran integration testing and troubleshot data and API issues.</li><li>Supported data reconciliation, migration validation and defect resolution.</li></ul></div>
+    </details>
+    <details class="proj" data-lens="itsm">
+      <summary class="lrow"><span class="ttl">ITSM Custom Application Development</span><span data-label="Module"><span class="pill">ITSM</span></span><span class="skills" data-label="Key skills"><span class="skill">Custom Tables</span><span class="skill">Script Includes</span><span class="skill">Flow Designer</span><span class="skill">ACLs</span><span class="skill">Reference Qualifiers</span></span><span class="chev" aria-hidden="true">&rsaquo;</span></summary>
+      <div class="detail"><p>Custom ServiceNow applications built from business requirements.</p><ul><li>Created custom Tables, Fields, Forms, Lists, Views, Modules and Application Menus.</li><li>Wrote server-side and client-side logic with Business Rules, Client Scripts, Script Includes and UI Actions.</li><li>Configured Reference Qualifiers and dynamic form behavior.</li><li>Implemented application-specific roles and ACLs.</li><li>Automated processes with Flow Designer and deployed with Update Sets after unit and functional testing.</li></ul></div>
+    </details>
+    <details class="proj" data-lens="itsm">
+      <summary class="lrow"><span class="ttl">ITSM Support, Enhancement and Automation</span><span data-label="Module"><span class="pill">ITSM</span></span><span class="skills" data-label="Key skills"><span class="skill">Business Rules</span><span class="skill">Script Includes</span><span class="skill">Flow Designer</span><span class="skill">Notifications</span><span class="skill">Regression Testing</span></span><span class="chev" aria-hidden="true">&rsaquo;</span></summary>
+      <div class="detail"><p>Production support and enhancements for ITSM applications.</p><ul><li>Analyzed incidents and service requests on application functionality and configuration.</li><li>Enhanced Incident, Problem, Change and Service Catalog processes.</li><li>Developed and modified Business Rules, Client Scripts, UI Policies, Script Includes, Notifications and Flows.</li><li>Investigated issues with ServiceNow debugging and platform logs.</li><li>Ran regression and functional testing and managed deployments through Update Sets.</li><li>Worked with stakeholders to understand requirements and propose solutions.</li></ul></div>
+    </details>
+    <details class="proj" data-lens="itam">
+      <summary class="lrow"><span class="ttl">Hardware Asset Management Implementation</span><span data-label="Module"><span class="pill itam">ITAM</span></span><span class="skills" data-label="Key skills"><span class="skill">Asset Lifecycle</span><span class="skill">Stockrooms</span><span class="skill">Flow Designer</span><span class="skill">Import Sets</span><span class="skill">Dashboards</span></span><span class="chev" aria-hidden="true">&rsaquo;</span></summary>
+      <div class="detail"><p>Hardware asset management configured and customized across the full hardware lifecycle.</p><ul><li>Worked the lifecycle from procurement, receiving and deployment to transfer, repair, retirement and disposal.</li><li>Configured asset models, model categories, vendors, stockrooms and consumable assets.</li><li>Supported stockroom operations, inventory tracking, allocation, check-in and check-out, and inventory audits.</li><li>Automated lifecycle stages, approvals and notifications with Flow Designer and Business Rules.</li><li>Migrated asset data using Import Sets and Transform Maps.</li><li>Built reports and dashboards for utilization, lifecycle status, warranty and inventory accuracy.</li></ul></div>
+    </details>
+    <details class="proj" data-lens="itam">
+      <summary class="lrow"><span class="ttl">Software Asset Management Implementation</span><span data-label="Module"><span class="pill itam">ITAM</span></span><span class="skills" data-label="Key skills"><span class="skill">License Reconciliation</span><span class="skill">Normalization</span><span class="skill">Entitlements</span><span class="skill">Flow Designer</span><span class="skill">Dashboards</span></span><span class="chev" aria-hidden="true">&rsaquo;</span></summary>
+      <div class="detail"><p>Software asset management configured to track licenses and installations and to reconcile compliance.</p><ul><li>Managed software entitlements and mapped them to software models.</li><li>Supported software normalization to standardize publisher, product and version data.</li><li>Ran license reconciliation to find compliance gaps and unused licenses.</li><li>Imported entitlement data with Import Sets and Transform Maps.</li><li>Automated software requests and approvals with Flow Designer.</li><li>Built compliance and software usage reports and dashboards.</li></ul></div>
+    </details>
+    <details class="proj" data-lens="itam">
+      <summary class="lrow"><span class="ttl">Hardware Asset Management Support and Enhancements</span><span data-label="Module"><span class="pill itam">ITAM</span></span><span class="skills" data-label="Key skills"><span class="skill">Asset Records</span><span class="skill">Inventory Audits</span><span class="skill">Flow Designer</span><span class="skill">Transform Maps</span><span class="skill">UAT</span></span><span class="chev" aria-hidden="true">&rsaquo;</span></summary>
+      <div class="detail"><p>Day-to-day hardware asset operations and enhancements.</p><ul><li>Maintained hardware asset records, asset states and model data to improve inventory accuracy.</li><li>Supported asset requests, allocation, transfers, returns and retirement.</li><li>Assisted with stockroom management, inventory tracking and audits.</li><li>Enhanced Flow Designer workflows, approvals and notifications for asset processes.</li><li>Troubleshot production issues and data inconsistencies, and supported testing and UAT.</li></ul></div>
+    </details>
+  </section>
+
+  <section id="toolkit" class="panel" aria-labelledby="h-tool">
+    <div class="panel-head"><h2 id="h-tool">Toolkit</h2></div>
+    <dl class="kv">
+      <dt>Modules</dt><dd>HAM, SAM, ITSM, Service Catalog, CMDB, App Engine Studio</dd>
+      <dt>Configuration</dt><dd>Tables, Forms, Lists, Dictionary Entries, Reference Qualifiers, UI Policies, Data Policies, ACLs, Roles, Groups</dd>
+      <dt>Scripting</dt><dd>JavaScript, Business Rules, Client Scripts, Catalog Client Scripts, Script Includes, UI Actions, GlideRecord</dd>
+      <dt>Automation</dt><dd>Flow Designer, Approval Workflows, Notifications, Inbound Email Actions</dd>
+      <dt>Data</dt><dd>Import Sets, Transform Maps, Coalesce, Transform Scripts, Data Sources, Scheduled Imports, Data Reconciliation</dd>
+      <dt>Integration</dt><dd>REST APIs, REST Messages, Scripted REST APIs, API Authentication</dd>
+      <dt>Reporting</dt><dd>Reports, Dashboards, Asset Lifecycle, Inventory and Compliance Reporting</dd>
+      <dt>Delivery</dt><dd>Requirement Gathering, Technical Design, Development, Functional, Regression and Integration Testing, UAT Support, Update Sets</dd>
+    </dl>
+  </section>
+
+  <section id="experience" class="two" aria-label="Experience and certifications">
+    <div class="panel">
+      <div class="panel-head"><h2>Experience</h2><span class="count">3 records</span></div>
+      <ul class="simple">
+        <li class="srow shead"><span>Company</span><span>Period</span><span>State</span></li>
+        <li class="srow"><span>Kinsfolk Technology Pvt Ltd</span><span class="cell-muted">Sep 2026 to present</span><span class="pill ok">Active</span></li>
+        <li class="srow"><span>LTM Limited</span><span class="cell-muted">Apr 2022 to Aug 2026</span><span class="pill closed">Closed</span></li>
+        <li class="srow"><span>Trigya Technologies Pvt Ltd</span><span class="cell-muted">Jun 2019 to Apr 2022</span><span class="pill closed">Closed</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Certifications</h2><span class="count">4 records</span></div>
+      <ul class="simple">
+        <li class="srow shead"><span>Certification</span><span>Type</span><span>State</span></li>
+        <li class="srow"><span>Flow Designer</span><span class="cell-muted">Micro-Certification</span><span class="pill ok">Earned</span></li>
+        <li class="srow"><span>ServiceNow Administration Fundamentals</span><span class="cell-muted">Micro-Certification</span><span class="pill ok">Earned</span></li>
+        <li class="srow"><span>Now Assist Executive</span><span class="cell-muted">Micro-Certification</span><span class="pill ok">Earned</span></li>
+        <li class="srow"><span>Welcome to ServiceNow</span><span class="cell-muted">Micro-Certification</span><span class="pill ok">Earned</span></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  var LENSES = {
+    full: {
+      focus: "ITSM and ITAM (HAM, SAM)",
+      modules: "ITSM, Service Catalog, HAM, SAM, CMDB",
+      summary: "ServiceNow Technical Consultant with 7 years of IT experience, including 5 years in ServiceNow Development and Administration across ITSM and ITAM (HAM, SAM). Experienced in ITSM implementation covering Incident, Problem and Change Management, Service Catalog, Request Fulfillment and SLA Management, along with custom applications, data migration using Import Sets and Transform Maps, and REST integrations. Applies ITIL and ServiceNow best practices to analyze requirements and deliver scalable, maintainable solutions."
+    },
+    itsm: {
+      focus: "IT Service Management",
+      modules: "ITSM, Service Catalog, App Engine Studio",
+      summary: "Technical Consultant specializing in ServiceNow Development and Administration, with over 7 years in the IT industry and 5 in ServiceNow. Has designed and implemented ITSM solutions, custom applications, workflow automation, data migration and REST integrations. Applies ITIL and ServiceNow best practices, and brings strong analytical and problem-solving skills to every engagement."
+    },
+    itam: {
+      focus: "IT Asset Management (HAM, SAM)",
+      modules: "HAM, SAM, CMDB, ITSM",
+      summary: "ServiceNow Technical Consultant with 7 years of IT experience, 5 of them in ServiceNow, focused on IT Asset Management across Hardware Asset Management (HAM) and Software Asset Management (SAM). Experienced in asset lifecycle management, software license compliance and reconciliation, and process automation with Flow Designer. Skilled in data imports through Transform Maps, platform scripting and ITSM."
+    }
+  };
+  var buttons = document.querySelectorAll(".seg button");
+  var projs = document.querySelectorAll(".proj");
+  function apply(key) {
+    if (!LENSES[key]) key = "full";
+    var L = LENSES[key];
+    document.getElementById("summary").textContent = L.summary;
+    document.getElementById("focus").textContent = L.focus;
+    document.getElementById("modules").textContent = L.modules;
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lens === key)); });
+    document.querySelectorAll(".cols .panel").forEach(function (c) {
+      c.classList.toggle("dim", !(key === "full" || c.dataset.tag === "both" || c.dataset.tag === key));
+    });
+    var shown = 0;
+    projs.forEach(function (p) {
+      var on = key === "full" || p.dataset.lens === key;
+      p.hidden = !on; if (on) shown++;
+    });
+    document.getElementById("projCount").textContent = shown + " of " + projs.length + " records";
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      apply(b.dataset.lens);
+      try { history.replaceState(null, "", "#" + b.dataset.lens); } catch (e) {}
+    });
+  });
+  window.addEventListener("hashchange", function () {
+    var k = location.hash.replace("#", "");
+    if (LENSES[k]) apply(k);
+  });
+  var start = location.hash.replace("#", "");
+  apply(LENSES[start] ? start : "full");
+})();
+</script>
+
+</body>
+</html>
