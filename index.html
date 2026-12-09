@@ -64,7 +64,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .gbar .gut { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 22px; min-height: 52px; }
 .brand { font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
 .brand span { color: var(--hdr-muted); font-weight: 400; }
-.nav { display: flex; gap: 2px; overflow-x: auto; min-width: 0; flex: 1 1 auto; }
+.nav { display: flex; gap: 2px; overflow-x: auto; min-width: 0; flex: 1 1 auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
 .nav a { color: var(--hdr-muted); text-decoration: none; font-size: 0.95rem; padding: 14px 12px; white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -3px; }
 .nav a:hover { color: var(--hdr-fg); border-bottom-color: var(--hdr-muted); }
 .ctrl { display: flex; align-items: center; gap: 12px; margin-left: auto; padding-bottom: 6px; }
@@ -76,7 +77,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .seg button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
 .theme-btn { font: inherit; font-family: var(--font-mono); font-size: 0.72rem; background: none; color: var(--hdr-muted); border: 1px solid #4a6466; border-radius: 4px; padding: 5px 10px; cursor: pointer; }
 .theme-btn:hover { color: var(--hdr-fg); }
-@media (max-width: 760px) { .ctrl { margin-left: 0; width: 100%; padding-bottom: 8px; } .nav { order: 3; width: 100%; flex: 1 1 100%; } }
+@media (max-width: 980px) { .ctrl { margin-left: 0; width: 100%; padding-bottom: 8px; } .nav { order: 3; width: 100%; flex: 1 1 100%; } }
 
 main { padding-block: 22px 64px; display: flex; flex-direction: column; gap: 26px; }
 .crumb { color: var(--muted); font-size: 0.88rem; }
@@ -98,7 +99,7 @@ section { scroll-margin-top: 110px; }
 .summary-box { padding: 12px 14px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 3px; margin-top: 3px; }
 
 /* competencies */
-.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; padding: 18px; }
 .cols .panel { min-width: 0; transition: opacity .2s; }
 .cols .panel.dim { opacity: 0.35; }
 .cols .panel-head { padding: 14px 18px; border-top: 4px solid var(--hdr); }
@@ -177,14 +178,11 @@ footer { color: var(--muted); font-size: 0.85rem; }
         <button type="button" data-lens="itsm" aria-pressed="false">ITSM</button>
         <button type="button" data-lens="itam" aria-pressed="false">ITAM</button>
       </div>
-      <button class="theme-btn" id="themeBtn" type="button">Theme: auto</button>
     </div>
   </div>
 </header>
 
 <main class="gut">
-  <div class="crumb">Profiles &rsaquo; Technical Consultant &rsaquo; Aniket Jadhav</div>
-
   <section id="profile" class="panel" aria-labelledby="name">
     <div class="panel-body">
       <div class="titleblock">
@@ -204,8 +202,8 @@ footer { color: var(--muted); font-size: 0.85rem; }
     </div>
   </section>
 
-  <section id="competencies" aria-labelledby="h-comp">
-    <h2 id="h-comp" style="margin-bottom:12px">Competencies</h2>
+  <section id="competencies" class="panel" aria-labelledby="h-comp">
+    <div class="panel-head"><h2 id="h-comp">Competencies</h2></div>
     <div class="cols">
       <div class="panel" data-tag="itsm">
         <div class="panel-head"><h3>Service management</h3></div>
@@ -368,14 +366,6 @@ footer { color: var(--muted); font-size: 0.85rem; }
   });
   var start = location.hash.replace("#", "");
   apply(LENSES[start] ? start : "full");
-
-  var modes = ["auto", "light", "dark"], mi = 0, btn = document.getElementById("themeBtn");
-  btn.addEventListener("click", function () {
-    mi = (mi + 1) % 3;
-    if (modes[mi] === "auto") document.documentElement.removeAttribute("data-theme");
-    else document.documentElement.setAttribute("data-theme", modes[mi]);
-    btn.textContent = "Theme: " + modes[mi];
-  });
 })();
 </script>
 
